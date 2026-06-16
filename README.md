@@ -6,9 +6,9 @@ Three implementations of dense matrix multiplication, benchmarked across matrix 
 
 | File | Implementation | Key Idea |
 |------|---------------|----------|
-| `serial_matmul.h` | CPU serial triple-loop | Baseline (one painter, one room) |
-| `naive_matmul.cu` | Naive CUDA kernel | One thread per element, global memory only (1000 cashiers, one stockroom) |
-| `tiled_matmul.cu` | Tiled CUDA kernel | Shared memory tiles reduce global reads by T× (department carts) |
+| `serial_matmul.h` | CPU serial triple-loop | Baseline  |
+| `naive_matmul.cu` | Naive CUDA kernel | One thread per element, global memory only  |
+| `tiled_matmul.cu` | Tiled CUDA kernel | Shared memory tiles reduce global reads by T×  |
 | `main.cu` | Benchmark driver | Runs everything, verifies correctness, prints results |
 
 ## Quick Start
@@ -42,17 +42,14 @@ The program prints three formatted tables:
 - Tile size comparison (which tile size wins and why)
 - PCIe transfer overhead (when data movement becomes the bottleneck)
 
-## Generating Report Figures
-
-After running the benchmark, plug your numbers into `generate_figures.py`:
+## Generating Report Figures:
 
 ```bash
 # 1. Open generate_figures.py
-# 2. Replace the placeholder values in the "YOUR DATA HERE" section
-# 3. Run:
+# 2. Run:
 python3 generate_figures.py
 
-# Output: figures/ directory with 5 PNGs ready to embed in the report
+# Output: figures/ 
 ```
 
 Requires: `matplotlib` and `numpy` (`pip install matplotlib numpy`)
@@ -66,7 +63,7 @@ Requires: `matplotlib` and `numpy` (`pip install matplotlib numpy`)
 ├── serial_matmul.h        # CPU baseline
 ├── naive_matmul.cu        # Naive GPU kernel
 ├── tiled_matmul.cu        # Tiled GPU kernel (shared memory)
-└── generate_figures.py    # Python script to create all 5 report figures
+└── generate_figures.py    # Python script
 ```
 
 ## Requirements
@@ -74,7 +71,7 @@ Requires: `matplotlib` and `numpy` (`pip install matplotlib numpy`)
 - NVIDIA GPU (any CUDA-capable GPU)
 - CUDA Toolkit (nvcc compiler)
 - g++ with C++17 support
-- Linux or WSL recommended
+- Linux or WSL 
 
 ## Common Issues
 
@@ -82,5 +79,5 @@ Requires: `matplotlib` and `numpy` (`pip install matplotlib numpy`)
 |---------|----------|
 | `nvcc: command not found` | Install CUDA Toolkit or add it to PATH |
 | `no kernel image is available` | Change `ARCH` in Makefile to match your GPU |
-| First run seems slow | Normal — GPU context initialization. Second run onward is accurate. |
-| Correctness check fails | Check that epsilon (1e-4) is appropriate for your accumulation order |
+| First run seems slow | Normal — GPU context initialization.|
+| Correctness check fails | Check epsilon (1e-4)  |
